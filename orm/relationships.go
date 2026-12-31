@@ -403,7 +403,7 @@ func (m *RelationshipManager) LoadRelationships(sourceID int64, relMeta *Relatio
 
 	if relMeta.IsList {
 		// Load list of entities
-		items := reflect.MakeSlice(reflect.SliceOf(reflect.PtrTo(targetType)), 0, 0)
+		items := reflect.MakeSlice(reflect.SliceOf(reflect.PointerTo(targetType)), 0, 0)
 
 		for result.Next() {
 			record := result.Record()
