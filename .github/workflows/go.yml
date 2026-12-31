@@ -30,7 +30,7 @@ jobs:
 
     strategy:
       matrix:
-        go-version: ['1.21', '1.22', '1.23']
+        go-version: [ '1.26' ]
 
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
@@ -76,7 +76,7 @@ jobs:
         FALKORDB_TEST_ADDR: localhost:6379
 
     - name: Run examples (smoke)
-      if: matrix.go-version == '1.23'
+      if: matrix.go-version == '1.26'
       env:
         EXAMPLES_REQUIRE_DB: '1'
       run: |

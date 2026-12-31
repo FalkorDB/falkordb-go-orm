@@ -8,7 +8,7 @@ This project sits on top of the official `falkordb-go` client and adds:
 - **Query ergonomics**: a fluent **query builder** and Spring-Data-like **query derivation** (method-name parsing).
 - **RBAC protection**: optional `security` package that can enforce entity/action permissions and apply **data-level filtering** (row-level rules) and **property-level filtering**.
 
-[![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://go.dev)
+[![Go Version](https://img.shields.io/badge/Go-1.26+-00ADD8?style=flat&logo=go)](https://go.dev)
 [![FalkorDB](https://img.shields.io/badge/FalkorDB-Compatible-green)](https://falkordb.com)
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 

@@ -22,7 +22,7 @@ All 7 core phases complete:
 
 ### Prerequisites
 
-- Go 1.21 or higher (for generics support)
+- Go 1.26 or higher (for generics support)
 - FalkorDB instance running (for integration tests)
 - Git
 
