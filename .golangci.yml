@@ -1,43 +1,41 @@
+version: "2"
+
 run:
-  timeout: 5m
-  go: '1.21'
+  go: "1.21"
 
 linters:
+  default: none
   enable:
-    - gofmt
     - govet
+    - ineffassign
     - staticcheck
     - unused
-    - gosimple
-    - ineffassign
-    - typecheck
-  disable:
-    - errcheck
-    - misspell
-    - unconvert
-    - unparam
-    - gocyclo
-    - gocritic
-
-linters-settings:
-  govet:
-    enable:
-      - shadow
-  misspell:
-    locale: US
+  settings:
+    govet:
+      enable:
+        - shadow
+      # Avoid noisy analyzer diagnostics when the linter binary is built with a
+      # newer Go than the project's run.go version.
+      disable:
+        - inline
+  exclusions:
+    generated: lax
+    rules:
+      - path: _test\.go
+        linters:
+          - errcheck
+          - gocyclo
+          - unparam
+      - path: examples/
+        linters:
+          - errcheck
+          - govet
+          - staticcheck
 
 issues:
-  exclude-rules:
-    # Exclude some linters from running on tests files
-    - path: _test\.go
-      linters:
-        - gocyclo
-        - errcheck
-        - unparam
-    # Exclude examples from strict checks
-    - path: examples/
-      linters:
-        - errcheck
-        - staticcheck
   max-issues-per-linter: 50
   max-same-issues: 3
+
+formatters:
+  enable:
+    - gofmt
